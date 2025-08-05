@@ -17,3 +17,6 @@ mono_crash.*.json
 
 # Ignore build folder
 build/
+
+# Ignore .vscode folder because it contains the godot executable path, which is system-dependent.
+.vscode/
