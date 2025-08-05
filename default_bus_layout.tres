@@ -1,0 +1,4 @@
+[gd_resource type="AudioBusLayout" format=3 uid="uid://dpg0tj1wvi5ce"]
+
+[resource]
+bus/0/volume_db = -16.0313

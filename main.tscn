@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3 uid="uid://ca0bi18h3xu37"]
+
+[ext_resource type="Script" uid="uid://coe0youbjla1d" path="res://Main.cs" id="1_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://b70l37h84sfdc" path="res://paddle/paddle.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cky7bcuo3c1xf" path="res://ball/ball.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dxoechskahdwf" path="res://wall/wall.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dmaf08lmglfm4" path="res://goal/goal.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://c2cm644v6bn6g" path="res://hud/hud.tscn" id="6_7mycd"]
+
+[node name="Main" type="Node" node_paths=PackedStringArray("ball", "Hud")]
+script = ExtResource("1_1bvp3")
+ball = NodePath("Ball")
+Hud = NodePath("HUD")
+
+[node name="LeftPaddle" parent="." instance=ExtResource("1_ig7tw")]
+position = Vector2(96, 280)
+
+[node name="RightPaddle" parent="." instance=ExtResource("1_ig7tw")]
+position = Vector2(1312, 280)
+Side = 1
+
+[node name="Ball" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(696, 336)
+
+[node name="TopWall" parent="." instance=ExtResource("3_h2yge")]
+
+[node name="BottomWall" parent="." instance=ExtResource("3_h2yge")]
+position = Vector2(0, 720)
+
+[node name="LeftGoal" parent="." instance=ExtResource("5_lquwl")]
+
+[node name="RightGoal" parent="." instance=ExtResource("5_lquwl")]
+position = Vector2(1440, 0)
+Side = 1
+
+[node name="HUD" parent="." instance=ExtResource("6_7mycd")]

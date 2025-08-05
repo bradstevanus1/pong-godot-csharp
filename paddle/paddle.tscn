@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://b70l37h84sfdc"]
+
+[ext_resource type="Script" uid="uid://h7g341ts0jgo" path="res://paddle/Paddle.cs" id="1_wmxf4"]
+[ext_resource type="AudioStream" uid="uid://bivgaawlqaa2x" path="res://art/Hit.wav" id="2_abfxj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ywfuc"]
+size = Vector2(32, 144)
+
+[node name="Paddle" type="CharacterBody2D" node_paths=PackedStringArray("HitSound")]
+collision_layer = 0
+script = ExtResource("1_wmxf4")
+HitSound = NodePath("HitSound")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(8, 0, 24, 0, 24, 8, 32, 8, 32, 136, 24, 136, 24, 144, 8, 144, 8, 136, 0, 136, 0, 8, 8, 8)
+
+[node name="Polygon2D2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(12, 4, 20, 4, 20, 12, 28, 12, 28, 132, 20, 132, 20, 140, 12, 140, 12, 132, 4, 132, 4, 12, 12, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(16, 72)
+shape = SubResource("RectangleShape2D_ywfuc")
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_abfxj")

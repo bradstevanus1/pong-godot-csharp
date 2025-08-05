@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3 uid="uid://c2cm644v6bn6g"]
+
+[ext_resource type="Script" uid="uid://1gop7q3q3byc" path="res://hud/HUD.cs" id="1_6ca3a"]
+
+[node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("LeftScore", "RightScore")]
+script = ExtResource("1_6ca3a")
+LeftScore = NodePath("LeftScore")
+RightScore = NodePath("RightScore")
+
+[node name="LeftScore" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -370.0
+offset_right = -330.0
+offset_bottom = 88.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 64
+text = "0	"
+
+[node name="RightScore" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 330.0
+offset_right = 370.0
+offset_bottom = 88.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 64
+text = "0"
